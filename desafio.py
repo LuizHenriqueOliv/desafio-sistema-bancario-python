@@ -1,3 +1,45 @@
+def main():
+    menu = """
+
+    [c] Criar Usuário
+    [d] Depositar
+    [s] Sacar
+    [e] Extrato
+    [q] Sair
+
+    => """
+
+    usuarios = []
+    saldo = 0
+    limite = 500
+    extrato = ""
+    numero_saques = 0
+    LIMITE_SAQUES = 3
+    while True:
+
+        opcao = input(menu)
+
+        if opcao == 'c':
+            criar_usuario(usuarios)
+
+        elif opcao == "d":
+            valor = float(input("Informe o valor do depósito: "))
+            saldo, extrato = deposito(saldo, valor, extrato)
+
+        elif opcao == "s":
+            valor = float(input("Informe o valor do saque: "))
+            saldo, extrato, numero_saques = saque(saldo=saldo, valor=valor, limite=limite, extrato=extrato, numero_saques=numero_saques, LIMITE_SAQUES=LIMITE_SAQUES)
+            
+        elif opcao == "e":
+            mostrar_extrato(saldo, extrato=extrato)
+
+        elif opcao == "q":
+            return
+
+        else:
+            print("Operação inválida, por favor selecione novamente a operação desejada.")
+
+
 def criar_usuario(usuarios):
     cpf = input("CPF (somente números): ")
       
@@ -65,43 +107,6 @@ def mostrar_extrato(saldo, extrato):
     print(f"\nSaldo: R$ {saldo:.2f}")
     print("==========================================")
 
-menu = """
 
-[c] Criar Usuário
-[d] Depositar
-[s] Sacar
-[e] Extrato
-[q] Sair
+main()
 
-=> """
-
-usuarios = []
-saldo = 0
-limite = 500
-extrato = ""
-numero_saques = 0
-LIMITE_SAQUES = 3
-
-while True:
-
-    opcao = input(menu)
-
-    if opcao == 'c':
-        criar_usuario(usuarios)
-
-    elif opcao == "d":
-        valor = float(input("Informe o valor do depósito: "))
-        saldo, extrato = deposito(saldo, valor, extrato)
-
-    elif opcao == "s":
-        valor = float(input("Informe o valor do saque: "))
-        saldo, extrato, numero_saques = saque(saldo=saldo, valor=valor, limite=limite, extrato=extrato, numero_saques=numero_saques, LIMITE_SAQUES=LIMITE_SAQUES)
-        
-    elif opcao == "e":
-        mostrar_extrato(saldo, extrato=extrato)
-
-    elif opcao == "q":
-        break
-
-    else:
-        print("Operação inválida, por favor selecione novamente a operação desejada.")
