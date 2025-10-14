@@ -34,6 +34,12 @@ def saque(saldo, valor, limite, extrato, numero_saques, LIMITE_SAQUES):
     return saldo, extrato, numero_saques
 
 
+def mostrar_extrato(saldo, extrato):
+    print("\n================ EXTRATO ================")
+    print("Não foram realizadas movimentações." if not extrato else extrato)
+    print(f"\nSaldo: R$ {saldo:.2f}")
+    print("==========================================")
+
 menu = """
 
 [d] Depositar
@@ -62,10 +68,7 @@ while True:
         saldo, extrato, numero_saques = saque(saldo=saldo, valor=valor, limite=limite, extrato=extrato, numero_saques=numero_saques, LIMITE_SAQUES=LIMITE_SAQUES)
         
     elif opcao == "e":
-        print("\n================ EXTRATO ================")
-        print("Não foram realizadas movimentações." if not extrato else extrato)
-        print(f"\nSaldo: R$ {saldo:.2f}")
-        print("==========================================")
+        mostrar_extrato(saldo, extrato=extrato)
 
     elif opcao == "q":
         break
