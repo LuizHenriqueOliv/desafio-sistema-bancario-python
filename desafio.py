@@ -1,3 +1,28 @@
+def criar_usuario(usuarios):
+    cpf = input("CPF (somente números): ")
+      
+    cpfs = []
+    for pessoa in usuarios:
+        cpfs.append(pessoa["CPF"])
+    
+    if cpf in cpfs:
+        print("Operação Falhou! Este CPF já foi cadastrado!")
+    
+    else:
+        nome = input("Informe seu nome: ")
+        data_de_nascimento = input("data de nascimento: ") 
+        endereco = input("endereço (logradouro, nº - bairro - cidade/sigla estado): ")
+
+        usuario = {
+            "Nome": nome,
+            "Data de nascimento": data_de_nascimento,
+            "CPF": cpf,
+            "Endereço": endereco,
+        } 
+
+        usuarios.append(usuario)
+
+
 def deposito(saldo, valor, extrato):
     if valor > 0:
         saldo += valor
@@ -42,6 +67,7 @@ def mostrar_extrato(saldo, extrato):
 
 menu = """
 
+[c] Criar Usuário
 [d] Depositar
 [s] Sacar
 [e] Extrato
@@ -49,6 +75,7 @@ menu = """
 
 => """
 
+usuarios = []
 saldo = 0
 limite = 500
 extrato = ""
@@ -59,7 +86,10 @@ while True:
 
     opcao = input(menu)
 
-    if opcao == "d":
+    if opcao == 'c':
+        criar_usuario(usuarios)
+
+    elif opcao == "d":
         valor = float(input("Informe o valor do depósito: "))
         saldo, extrato = deposito(saldo, valor, extrato)
 
