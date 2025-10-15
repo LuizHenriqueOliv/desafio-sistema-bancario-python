@@ -1,7 +1,8 @@
 def main():
     menu = """
 
-    [c] Criar Usuário
+    [u] Criar Usuário
+    [c] Criar Conta Corrente
     [d] Depositar
     [s] Sacar
     [e] Extrato
@@ -10,17 +11,22 @@ def main():
     => """
 
     usuarios = []
+    contas = []
     saldo = 0
     limite = 500
     extrato = ""
     numero_saques = 0
     LIMITE_SAQUES = 3
+    
     while True:
 
         opcao = input(menu)
 
-        if opcao == 'c':
+        if opcao == 'u':
             criar_usuario(usuarios)
+
+        elif opcao == 'c':
+            criar_conta_corrente(contas, usuarios)
 
         elif opcao == "d":
             valor = float(input("Informe o valor do depósito: "))
@@ -63,6 +69,28 @@ def criar_usuario(usuarios):
         } 
 
         usuarios.append(usuario)
+
+
+def criar_conta_corrente(contas, usuarios):
+    cpf = input("Informe seu CPF: ")
+
+    cpfs = []
+    for pessoa in usuarios:
+        cpfs.append(pessoa["CPF"])
+
+    if cpf in cpfs: 
+        conta_corrente = {
+            "agência": "0001",
+            "nº_da_conta": len(contas) + 1,
+            "cpf_usuário": cpf,
+        }
+
+        contas.append(conta_corrente)
+        print("Conta Corrente criada com sucesso!")
+        print(contas)
+
+    else:
+        print("Operação Falhou! Usuário ainda não foi cadastrado.")
 
 
 def deposito(saldo, valor, extrato):
